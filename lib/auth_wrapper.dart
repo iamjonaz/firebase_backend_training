@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'screens/login_screen.dart';
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
@@ -19,9 +20,7 @@ class AuthWrapper extends StatelessWidget {
             body: Center(child: Text('Sudah login')),
           );
         }
-        return const Scaffold(
-          body: Center(child: Text('Belum login')),
-        );
+        return const LoginScreen();
       },
     );
   }
