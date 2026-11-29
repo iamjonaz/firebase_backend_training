@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         body: Center(
-          child: Text('Firebase terhubung'),
+          child: Text('firebase terhubung'),
         ),
       ),
     );
