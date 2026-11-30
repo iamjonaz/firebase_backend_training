@@ -2,6 +2,11 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  debugPrint('Background message: ${message.messageId}');
+}
+
 class NotificationService {
   NotificationService._();
 
@@ -43,11 +48,46 @@ class NotificationService {
       sound: true,
     );
 
+    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+    FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      debugPrint('Notification opened: ${message.data}');
+    });
+
+    final initialMessage = await FirebaseMessaging.instance
+        .getInitialMessage();
+    if (initialMessage != null) {
+      debugPrint('Initial message: ${initialMessage.data}');
+    }
+
     final token = await FirebaseMessaging.instance.getToken();
     debugPrint('FCM TOKEN: $token');
   }
 
   Future<String?> getToken() {
     return FirebaseMessaging.instance.getToken();
+  }
+
+  Future<void> _showForegroundNotification(RemoteMessage message) async {
+    final notification = message.notification;
+    if (notification == null) return;
+
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'high_importance_channel',
+        'High Importance Notifications',
+        channelDescription: 'Notifikasi penting dari backend PHP',
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      ),
+    );
+
+    await _localNotifications.show(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: details,
+      payload: message.data.toString(),
+    );
   }
 }
