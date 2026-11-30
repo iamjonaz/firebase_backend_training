@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+
 import 'screens/login_screen.dart';
+import 'screens/user_info_screen.dart';
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
@@ -16,9 +18,7 @@ class AuthWrapper extends StatelessWidget {
           );
         }
         if (snapshot.hasData) {
-          return const Scaffold(
-            body: Center(child: Text('Sudah login')),
-          );
+          return UserInfoScreen(user: snapshot.data!);
         }
         return const LoginScreen();
       },
