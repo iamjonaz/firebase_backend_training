@@ -1,17 +1,35 @@
-# firebase_backend_training
+# Firebase Backend Training
 
-A new Flutter project.
+Aplikasi Flutter Firebase Auth dengan backend PHP untuk mengirim notifikasi FCM.
 
-## Getting Started
+## Fitur
 
-This project is a starting point for a Flutter application.
+- Login email/password dengan Firebase Auth
+- Dashboard user dan logout
+- FCM token tampil di aplikasi
+- Notifikasi foreground dan background
+- Backend PHP pengirim FCM HTTP v1
 
-A few resources to get you started if this is your first Flutter project:
+## Menjalankan aplikasi
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Menjalankan backend PHP
+
+1. Taruh `service-account.json` di folder `backend/php/`.
+2. Jalankan:
+
+```bash
+cd backend/php
+php -S localhost:8000
+```
+
+3. Buka `http://localhost:8000`.
+4. Paste FCM token dari aplikasi, isi judul dan isi pesan, lalu kirim.
+
+## Catatan keamanan
+
+`service-account.json` adalah kunci rahasia Firebase. File tersebut hanya disimpan lokal dan tidak di-commit ke GitHub.
